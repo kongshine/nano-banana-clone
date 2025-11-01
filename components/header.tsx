@@ -2,8 +2,11 @@
 
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import { useAuth } from "@/components/auth/auth-provider"
+import { UserAvatar } from "@/components/auth/user-avatar"
 
 export function Header() {
+  const { user, loading, signOut } = useAuth()
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
@@ -40,12 +43,24 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm">
-            Sign In
-          </Button>
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Launch Now
-          </Button>
+          {loading ? (
+            <div className="w-8 h-8 rounded-full bg-muted animate-pulse" />
+          ) : user ? (
+            <UserAvatar user={user} signOut={signOut} />
+          ) : (
+            <>
+              <Link href="/auth/login">
+                <Button variant="ghost" size="sm">
+                  Sign In
+                </Button>
+              </Link>
+              <Link href="/auth/login">
+                <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
+                  Launch Now
+                </Button>
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>
