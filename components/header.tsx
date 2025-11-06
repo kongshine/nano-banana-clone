@@ -17,10 +17,16 @@ export function Header() {
 
         <nav className="hidden md:flex items-center gap-6">
           <Link
-            href="#editor"
+            href="/editor"
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             Image Editor
+          </Link>
+          <Link
+            href="/pricing"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Pricing
           </Link>
           <Link
             href="#showcase"
