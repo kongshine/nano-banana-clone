@@ -217,10 +217,10 @@ export default function TermsOfService() {
             </p>
             <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
               <p className="text-gray-600 dark:text-gray-300 mb-2">
-                电子邮件：legal@nanobanana.ai
+                电子邮件：legal@zilai.online
               </p>
               <p className="text-gray-600 dark:text-gray-300">
-                网站：https://nanobanana.ai
+                网站：https://nanobanana.zilai.online
               </p>
             </div>
           </section>
